@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --yellow: #ffc107;
+  --dark: #000000;
+  --light-gray: #f4f4f4;
+  --white: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--white);
+  color: var(--dark);
+}
+
+.btn {
+  padding: 12px 30px;
+  border-radius: 50px; /* Bordes muy redondeados como en la imagen */
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-dark { background: var(--dark); color: white; }
+.btn-gray { background: var(--light-gray); color: var(--dark); }
