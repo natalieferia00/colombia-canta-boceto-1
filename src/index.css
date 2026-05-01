@@ -16,7 +16,7 @@ body {
 
 .btn {
   padding: 12px 30px;
-  border-radius: 50px; /* Bordes muy redondeados como en la imagen */
+  border-radius: 50px; 
   border: none;
   cursor: pointer;
   font-weight: 600;

@@ -1,9 +1,12 @@
+import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+// AÑADE ESTA LÍNEA:
+import About from './components/About'; 
+
 import Carousel from './components/Carousel';
 import Experience from './components/Experience';
-import EventsPanel from './components/EventsPanel';
-import Footer from './components/Footer'; // Importa el componente
+import Footer from './components/Footer';
 
 function App() {
   return (
@@ -11,11 +14,12 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        {/* Ahora que está importado, ya no dará error */}
+        <About /> 
         <Carousel />
         <Experience />
-      </main> 
-      <EventsPanel />
-       <Footer />
+      </main>
+      <Footer />
     </div>
   );
 }

@@ -13,7 +13,7 @@ export default function Navbar() {
         <img src="/logo.png" alt="Colombia Canta y Encanta" className="logo-img" />
       </div>
 
-      {/* Menú de navegación con clase dinámica */}
+      {/* Menú de navegación con lógica de cierre automático */}
       <ul className={`nav-links ${isOpen ? 'active' : ''}`}>
         <li><a href="#nosotros" onClick={() => setIsOpen(false)}>Nosotros</a></li>
         <li><a href="#formacion" onClick={() => setIsOpen(false)}>Formación</a></li>
@@ -28,8 +28,12 @@ export default function Navbar() {
       <div className="nav-actions">
         <button className="btn-programacion desktop-only">Programación</button>
         
-        {/* Icono de Hamburguesa */}
-        <div className={`hamburger ${isOpen ? 'open' : ''}`} onClick={toggleMenu}>
+        {/* Icono de Hamburguesa mejorado para UX */}
+        <div 
+          className={`hamburger ${isOpen ? 'open' : ''}`} 
+          onClick={toggleMenu}
+          aria-label="Menu"
+        >
           <span></span>
           <span></span>
           <span></span>
@@ -47,26 +51,32 @@ export default function Navbar() {
           top: 0;
           z-index: 1000;
           box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+          height: 90px; /* Altura fija para consistencia */
         }
 
         .logo-img {
-          height: 110px;
+          height: 100px; /* Tamaño imponente pero controlado */
           width: auto;
           z-index: 1100;
+          transition: height 0.3s ease;
         }
 
         .nav-links {
           display: flex;
           list-style: none;
-          gap: 40px;
+          gap: 35px;
         }
 
         .nav-links a {
           text-decoration: none;
           color: #333;
-          font-weight: 400;
+          font-weight: 400; /* Fuente delgada original */
           font-size: 0.9rem;
-          transition: color 0.2s;
+          transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+          color: #ffc107;
         }
 
         .btn-programacion {
@@ -78,51 +88,55 @@ export default function Navbar() {
           font-weight: 700;
           cursor: pointer;
           font-size: 0.9rem;
+          transition: transform 0.2s ease;
+        }
+
+        .btn-programacion:hover {
+          transform: scale(1.05);
         }
 
         .mobile-only { display: none; }
 
-        /* Estilos del icono Hamburguesa */
         .hamburger {
           display: none;
           flex-direction: column;
           cursor: pointer;
           gap: 6px;
           z-index: 1100;
+          padding: 10px;
         }
 
         .hamburger span {
-          width: 30px;
-          height: 3px;
+          width: 28px;
+          height: 2px;
           background: #000;
           transition: 0.3s;
-          border-radius: 10px;
         }
 
-        /* Animación hamburguesa a X */
         .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
         .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
 
-        /* RESPONSIVE (Móvil) */
+        /* RESPONSIVE */
         @media (max-width: 850px) {
+          .navbar { height: 70px; }
           .hamburger { display: flex; }
           .desktop-only { display: none; }
-          .mobile-only { display: block; margin-top: 20px; }
+          .mobile-only { display: block; margin-top: 30px; }
 
-          .logo-img { height: 80px; }
+          .logo-img { height: 65px; } /* Ajuste de escala para móvil */
 
           .nav-links {
             position: fixed;
             top: 0;
             right: -100%;
-            width: 70%;
+            width: 80%;
             height: 100vh;
             background: #fff;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: 0.4s ease-in-out;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             box-shadow: -10px 0 30px rgba(0,0,0,0.1);
           }
 
@@ -130,9 +144,10 @@ export default function Navbar() {
             right: 0;
           }
 
+          .nav-links li { margin: 15px 0; }
           .nav-links a {
-            font-size: 1.2rem;
-            font-weight: 500;
+            font-size: 1.3rem;
+            font-weight: 400;
           }
         }
       `}</style>
